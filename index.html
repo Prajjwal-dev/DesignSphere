@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DesignSphere</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="logo.jpg" />
+  <!-- FileSaver CDN for export (optional) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+  <div id="app" class="theme-light">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.jpg" alt="DesignSphere logo" class="logo"/>
+        <span class="project-title">DesignSphere</span>
+      </div>
+    <div class="top-controls">
+        <select id="templateSelect" title="Diagram templates">
+          <option value="none">-- Template --</option>
+          <option value="flowchart">Flowchart</option>
+          <option value="er">ER Diagram</option>
+          <option value="dfd">DFD</option>
+        </select>
+      <button id="saveBtn">Save</button>
+      <button id="loadBtn">Load</button>
+            <button id="exportPngBtn">Export PNG</button>
+        <button id="exportJsonBtn">Export JSON</button>
+          <button id="clearBtn" title="Clear workspace">Clear</button>
+      </div>
+    </header>
+
+  <div class="main">
+      <nav class="toolbar">
+        <div class="section">
+          <div class="section-title">Shapes (drag to canvas)</div>
+          <div class="palette">
+            <button class="tool draggable" draggable="true" data-shape="rect">▭ Rectangle</button>
+            <button class="tool draggable" draggable="true" data-shape="ellipse">◯ Ellipse</button>
+            <button class="tool draggable" draggable="true" data-shape="diamond">◇ Diamond</button>
+            <button class="tool draggable" draggable="true" data-shape="text">🅣 Text</button>
+          </div>
+          <div class="grouped-tools">
+            <button class="tool" data-tool="select">Select</button>
+            <button class="tool" data-tool="eraser">Eraser</button>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">Tools</div>
+          <button class="tool" data-tool="eraser">Eraser</button>
+          <button id="undoBtn">Undo</button>
+          <button id="redoBtn">Redo</button>
+        </div>
+        <div class="section">
+          <div class="section-title">View</div>
+          <label><input type="checkbox" id="gridToggle" checked> Grid</label>
+          <button id="zoomIn">+</button>
+          <button id="zoomOut">-</button>
+          <button id="fitBtn">Fit</button>
+        </div>
+      </nav>
+
+      <div class="canvas-wrap">
+        <svg id="grid" class="grid" width="100%" height="100%"></svg>
+          <div id="canvasContainer" class="canvas-container">
+          <svg id="canvas" class="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0">
+            <!-- viewport group: apply pan/zoom transforms here -->
+            <g id="viewport"></g>
+          </svg>
+        </div>
+        <div id="minimap" class="minimap" title="Mini-map (preview)"></div>
+      </div>
+
+      <aside class="sidebar" id="sidebar">
+        <div class="panel">
+          <h3>Project</h3>
+          <label>Diagram name: <input id="diagramName" value="Untitled"></label>
+          <div id="stats">Shapes: 0</div>
+        </div>
+        <div class="panel">
+          <h3>Properties</h3>
+          <div id="properties">Select a shape to edit properties.</div>
+          <div id="colorPalette" class="color-palette" aria-hidden="false"></div>
+        </div>
+        <div class="panel about">
+          <h3>About DesignSphere</h3>
+          <p>Visualize. Design. Define your system beautifully.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Tip modal shown on each page refresh -->
+    <div id="tipModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Quick Tips</h3>
+        <ul>
+          <li>Double-click the canvas to quickly add a rectangle.</li>
+          <li>Drag shapes from the left palette onto the canvas.</li>
+          <li>Use mouse wheel to zoom and middle-button to pan.</li>
+          <li>Click a color swatch to apply fill to the selected shape.</li>
+        </ul>
+        <div class="modal-actions"><button id="tipClose">Got it</button></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="status">Ready</div>
+      <div class="help"><img src="logo.jpg" alt="logo" class="footer-logo"/>© Made by Prajjwal Maharjan • Ctrl+S Save • Ctrl+Z Undo • Delete Remove</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

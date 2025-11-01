@@ -1,0 +1,161 @@
+:root{
+  --bg:#f7f7f9;
+  --panel:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --border: #e5e7eb;
+  --topbar-height: 56px;
+  --footer-height: 36px;
+}
+
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;color:var(--text);background:var(--bg);height:100vh;display:flex;flex-direction:column}
+.topbar{height:56px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--border)}
+.brand{font-weight:700}
+.top-controls{display:flex;align-items:center;gap:8px}
+.main{flex:1;display:flex;gap:0;overflow:hidden;min-height:calc(100vh - var(--topbar-height) - var(--footer-height));}
+.toolbar{width:220px;background:var(--panel);padding:8px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.toolbar .section{border-radius:6px;padding:6px;background:transparent}
+.toolbar .section-title{font-size:12px;color:var(--muted);margin-bottom:6px}
+.tool{display:block;width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer}
+.palette{display:flex;flex-direction:column;gap:6px}
+  .topbar{height:56px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--border)}
+  .brand{font-weight:700;display:flex;align-items:center;gap:8px}
+  .logo{height:36px;width:auto;border-radius:6px}
+  .project-title{font-weight:700;font-size:18px;margin-left:8px;color:var(--text)}
+  .top-controls{display:flex;align-items:center;gap:8px}
+.palette .tool{text-align:left}
+input[type=file]{display:none}
+.toolbar .grouped-tools{margin-top:8px}
+
+/* screen-reader only utility (keeps element accessible but visually hidden) */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.canvas-wrap{flex:1;position:relative;background:linear-gradient(180deg, #fff, #f5f7fb);min-height:0}
+.canvas-container{flex:1;min-height:0;display:flex;width:100%;overflow:hidden}
+.canvas{flex:1;width:100%;height:100%;outline:none}
+.grid{position:absolute;inset:0;pointer-events:none}
+.minimap{position:absolute;right:12px;bottom:12px;width:180px;height:120px;border:1px solid var(--border);background:rgba(255,255,255,0.9);box-shadow:0 4px 8px rgba(0,0,0,0.06);z-index:10}
+
+/* make layout fill viewport and ensure canvas area grows */
+html,body,#app{height:100%;}
+  .toolbar{width:200px;background:var(--panel);padding:6px 8px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.main{display:flex;flex:1;min-height:calc(100vh - var(--topbar-height) - var(--footer-height))}
+.canvas-wrap{flex:1;display:flex;flex-direction:column;padding:0;min-height:0}
+
+/* toolbar and header improvements */
+  .canvas-wrap{flex:1;position:relative;background:linear-gradient(180deg, #fff, #f5f7fb);min-height:0;display:flex;flex-direction:column}
+  .canvas-container{flex:1;min-height:0;display:flex;width:100%;overflow:hidden}
+  .canvas{flex:1;width:100%;height:100%;outline:none;display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--border);height:56px}
+.top-controls{display:flex;align-items:center;gap:8px}
+  .minimap{position:absolute;right:12px;bottom:12px;width:180px;height:120px;border:1px solid var(--border);background:rgba(255,255,255,0.95);box-shadow:0 6px 18px rgba(0,0,0,0.08);z-index:10;border-radius:6px;overflow:hidden}
+
+/* color palette */
+.color-palette{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.color-swatch{width:22px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,0.08);cursor:pointer}
+  .toolbar .section{border-radius:6px;padding:4px;background:transparent}
+  .toolbar .section-title{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .tool{display:block;width:100%;padding:8px;margin-bottom:6px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;transition:all 140ms ease}
+  .tool:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(16,24,40,0.04)}
+  .tool.active{background:linear-gradient(180deg, rgba(37,99,235,0.06), rgba(37,99,235,0.02));border-color:var(--accent);}
+
+.hidden{display:none}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:50}
+  .color-palette{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .color-swatch{width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,0.08);cursor:pointer;transition:transform 120ms ease, box-shadow 120ms ease}
+  .color-swatch:hover{transform:translateY(-3px);box-shadow:0 10px 18px rgba(16,24,40,0.06)}
+.modal-content{width:420px;max-width:95%;background:var(--panel);padding:14px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.modal .modal-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.hidden{display:none}
+  .sidebar{width:280px;background:var(--panel);padding:8px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+  .panel{background:transparent;padding:6px}
+
+/* ensure app occupies full viewport */
+html,body,#app{height:100%;margin:0}
+  .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.28);z-index:120}
+  .modal-content{width:420px;max-width:95%;background:var(--panel);padding:14px;border-radius:10px;box-shadow:0 12px 36px rgba(2,6,23,0.18)}
+  .modal h3{margin:0 0 6px 0}
+  .modal ul{margin:6px 0 0 18px;padding:0;color:var(--muted)}
+  .modal .modal-actions{display:flex;justify-content:flex-end;margin-top:12px}
+  .modal .modal-actions button{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--accent);color:#fff;cursor:pointer}
+  .modal.hidden{display:none}
+.main{min-height:calc(100vh - 56px - 36px)}
+.canvas-wrap, .canvas-container, .canvas{height:100%}
+.sidebar{width:300px;background:var(--panel);padding:10px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.panel{background:transparent;padding:6px}
+  .shape .label{pointer-events:none;font-size:12px;fill:var(--shape-text)}
+
+/* connector handle (small dot at edge centers) */
+.conn-handle{fill:var(--accent);stroke:#fff;stroke-width:1.25px;cursor:crosshair;opacity:0.95}
+.live-connector{stroke:var(--accent);stroke-width:3;fill:none;stroke-dasharray:4 4}
+.footer{height:36px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid var(--border)}
+.footer .footer-logo{height:18px;width:auto;margin-right:8px;border-radius:4px}
+.footer .help{display:flex;align-items:center;gap:8px}
+input,select,button{font:inherit}
+
+/* Themes */
+.theme-dark{--bg:#0b1220;--panel:#0f1724;--text:#e6eef8;--muted:#9aa6bd;--accent:#60a5fa;--border:#111827}
+
+:root{--shape-fill:#ffffff;--shape-stroke:#9b9b9b;--shape-text:#111827}
+.theme-dark{--shape-fill:rgba(255,255,255,0.04);--shape-stroke:rgba(255,255,255,0.12);--shape-text:#e6eef8}
+
+.marquee{fill:rgba(37,99,235,0.08);stroke:rgba(37,99,235,0.5);stroke-dasharray:4}
+.selected { outline: 2px solid var(--accent) }
+
+/* resize handles */
+.handle{fill:var(--panel);stroke:var(--border);cursor:pointer}
+
+/* responsive */
+@media (max-width:900px){.toolbar{width:160px}.sidebar{display:none}.minimap{display:none}}
+
+/* simple shape styles */
+.shape{cursor:move}
+.shape .label{pointer-events:none;font-size:12px;fill:var(--shape-text)}
+.connector{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#arrow)}
+.selected{stroke:var(--accent);stroke-width:2}
+
+/* small responsive tweaks */
+@media (max-width:900px){.toolbar{width:160px}.sidebar{display:none}}
+
+/* alignment guides */
+.guide{stroke:rgba(37,99,235,0.7);stroke-width:1;stroke-dasharray:4}
+
+/* Canonical flex layout block to ensure the canvas stretches to fill available space
+   Placed at the end so it overrides earlier repeated/conflicting rules. */
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0; /* prevent flex child collapsing */
+}
+
+.canvas-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(180deg, #fff, #f5f7fb);
+  min-height: 0;
+}
+
+.canvas-container {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  min-height: 0; /* ensures flex child (canvas) can stretch */
+}
+
+.canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
